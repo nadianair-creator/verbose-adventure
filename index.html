@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 6 English Literature Study Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 200px;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .flip-card-front {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+        .flip-card-back {
+            position: absolute;
+            background-color: #1e3a8a;
+            color: #f8fafc;
+            transform: rotateY(180deg);
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="bg-blue-900 text-white shadow-md sticky top-0 z-50 border-b-4 border-blue-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-bold text-lg tracking-tight flex items-center gap-2">
+                    📖 English Literature Vault
+                </div>
+                <div class="hidden md:flex space-x-2">
+                    <button data-target="view-quotes" class="nav-btn bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors">Quotes Bank</button>
+                    <button data-target="view-writing" class="nav-btn text-blue-200 hover:bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors">PEE Essay Coach</button>
+                    <button data-target="view-quiz" class="nav-btn text-blue-200 hover:bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors">Literature Quiz</button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden flex overflow-x-auto pb-2 px-2 gap-2 border-t border-blue-800 pt-1.5" id="nav-buttons-mobile">
+            <button data-target="view-quotes" class="nav-btn bg-blue-800 text-white px-3 py-1.5 rounded text-xs font-bold whitespace-nowrap">Quotes Bank</button>
+            <button data-target="view-writing" class="nav-btn text-blue-200 bg-blue-900/40 px-3 py-1.5 rounded text-xs font-bold whitespace-nowrap">Essay Coach</button>
+            <button data-target="view-quiz" class="nav-btn text-blue-200 bg-blue-900/40 px-3 py-1.5 rounded text-xs font-bold whitespace-nowrap">Lit Quiz</button>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+
+        <section id="view-quotes" class="view-section block">
+            <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl shadow-lg p-6 md:p-8 mb-8">
+                <span class="text-xs font-bold tracking-widest text-blue-300 uppercase font-mono">Evidence Mastery</span>
+                <h1 class="text-3xl font-black mt-1">Core Text Quote Analyzer</h1>
+                <p class="text-blue-100 text-sm mt-2 max-w-3xl">
+                    Deep-dive analysis for key set texts. Filter below to lock down your structural evidence items for analytical essay writing.
+                </p>
+                
+                <div class="mt-6 flex flex-wrap gap-2">
+                    <button id="lit-btn-all" class="px-4 py-2 bg-white text-blue-900 rounded-lg text-xs font-bold shadow-sm">📚 Show All Quotes</button>
+                    <button id="lit-btn-msnd" class="px-4 py-2 bg-blue-800 text-blue-100 hover:bg-blue-700 rounded-lg text-xs font-bold">🧚 A Midsummer Night's Dream (Lovers Only)</button>
+                    <button id="lit-btn-peaceful" class="px-4 py-2 bg-blue-800 text-blue-100 hover:bg-blue-700 rounded-lg text-xs font-bold">🪖 Private Peaceful</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="quotes-render-engine">
+                </div>
+        </section>
+
+        <section id="view-writing" class="view-section hidden">
+            <div class="mb-6 border-b border-slate-200 pb-3">
+                <h2 class="text-2xl font-black text-slate-900">✍️ Point-Evidence-Explain (PEE) Paragraph Build Station</h2>
+                <p class="text-slate-600 text-sm mt-1">Learn how to slot Shakespearean quotes smoothly into complex critical paragraphs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xs font-mono font-bold text-blue-900 uppercase tracking-wider mb-3">Model Literature Answer Map</h3>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 font-serif leading-loose text-base space-y-3">
+                            <p><span class="bg-blue-100 px-1 rounded font-bold text-blue-900">POINT:</span> Shakespeare uses the setting of the enchanted Athenian woods to demonstrate how traditional rules dissolve under chaotic forces.</p>
+                            <p><span class="bg-emerald-100 px-1 rounded font-bold text-emerald-900">EVIDENCE:</span> This shift is highlighted when Lysander says, <span class="italic">"The course of true love never did run smooth."</span></p>
+                            <p><span class="bg-rose-100 px-1 rounded font-bold text-rose-900">EXPLANATION:</span> Lysander points out that true romantic paths are filled with conflict, foreshadowing the chaotic misunderstandings caused by fairy magic and parental rules.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm h-fit space-y-4">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">Essay Connection Tool</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Always use analytical transitions to tie quotes directly back to the author's intent:</p>
+                    <div class="bg-slate-50 p-3 rounded font-mono text-xs space-y-2 text-blue-900">
+                        <div>• "This metaphorical imagery implies..."</div>
+                        <div>• "Shakespeare deliberately uses..."</div>
+                        <div>• "Morpurgo highlights..."</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-quiz" class="view-section hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-2xl font-black text-slate-900">⏱️ Quote Retrieval Check</h2>
+                    <p class="text-slate-600 text-sm mt-1">Match the quote context blocks to test your textual recall limits.</p>
+                </div>
+
+                <div id="quiz-setup-panel" class="text-center py-8 space-y-4 max-w-sm mx-auto">
+                    <span class="text-4xl block">📝</span>
+                    <h3 class="font-bold text-slate-900">Ready to verify your textual memory bank?</h3>
+                    <button id="btn-start-quiz" class="w-full px-6 py-3 bg-blue-900 hover:bg-blue-800 text-white rounded-xl font-bold text-sm shadow transition-colors">
+                        Begin Evaluation
+                    </button>
+                </div>
+
+                <div id="quiz-active-panel" class="hidden max-w-2xl mx-auto space-y-4">
+                    <div id="quiz-question-text" class="text-base md:text-lg font-bold font-serif text-slate-900 mb-4"></div>
+                    <div id="quiz-options-box" class="space-y-2"></div>
+                    <div id="quiz-feedback-box" class="hidden p-4 rounded-xl text-xs leading-relaxed border"></div>
+                    <div class="flex justify-end pt-4">
+                        <button id="btn-next-question" class="hidden px-5 py-2.5 bg-slate-900 text-white rounded-lg font-bold text-xs">Next →</button>
+                    </div>
+                </div>
+
+                <div id="quiz-results-panel" class="hidden text-center max-w-sm mx-auto py-6 space-y-4">
+                    <h3 class="text-xl font-black text-slate-900">Review Complete!</h3>
+                    <div class="text-3xl font-mono font-black text-blue-900" id="final-score-frame">0 / 0</div>
+                    <button id="btn-reset-quiz" class="px-4 py-2 bg-slate-200 text-xs font-bold rounded">Restart</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800 mt-12">
+        <p>Year 6 English Literature Study Companion Platform • Interactive Revision Resource</p>
+    </footer>
+
+    <script>
+        const state = {
+            activeView: 'view-quotes',
+            litFilter: 'all'
+        };
+
+        // Master Literature Data Matrix (Lovers' Quotes Only for MSND)
+        const literatureQuotes = [
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "The course of true love never did run smooth.",
+                speaker: "Lysander (Act 1, Scene 1)",
+                theme: "Love & Conflict",
+                analysis: "This foundational quote establishes the conceptual framework of the play. Lysander points out that true romantic paths are filled with conflict, foreshadowing the chaotic misunderstandings caused by fairy magic and parental rules."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "I am your spaniel; and, Demetrius, the more you beat me, I will fawn on you.",
+                speaker: "Helena (Act 2, Scene 1)",
+                theme: "Obsession & Gender Roles",
+                analysis: "Through this degrading canine metaphor, Helena emphasizes her desperate devotion. It highlights how deeply her unrequited love for Demetrius has eroded her self-worth early in the play."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "Love looks not with the eyes, but with the mind; and therefore is winged Cupid painted blind.",
+                speaker: "Helena (Act 1, Scene 1)",
+                theme: "Perception & Blind Love",
+                analysis: "Helena explains that love relies on subjective imagination ('the mind') rather than objective reality ('the eyes'). This directly explains why characters fall in love with completely incompatible people under the fairy juice."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "Methought I was enamoured of an ass.",
+                speaker: "Hermia (Act 4, Scene 1)",
+                theme: "Illusion & Perception",
+                analysis: "Waking up from her love-potion spell, Hermia expresses disbelief. The word choice 'enamoured of an ass' shows her return to logic, while marking how absurdly magic can distort our reality."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "Ay me, for aught that I could ever read, Could ever hear by tale or history, The course of true love never did run smooth.",
+                speaker: "Hermia (Act 1, Scene 1)",
+                theme: "Love & Difficulty",
+                analysis: "Hermia echoing Lysander's words confirms their shared understanding of the difficulties they face. It serves to reinforce the central conflict and the couple's resolve to overcome obstacles together."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "The object and the pleasure of mine eye, Is only Helena.",
+                speaker: "Demetrius (Act 4, Scene 1)",
+                theme: "Love & Transformation",
+                analysis: "Demetrius, now permanently under the love potion's influence, expresses his love for Helena. It highlights the artificial nature of his change in heart, questioning the authenticity of love influenced by magic."
+            },
+            {
+                text: "Private Peaceful",
+                tag: "peaceful",
+                quote: "I've had nearly eighteen years of being Tommo Peaceful... I want to try to remember it all.",
+                speaker: "Tommo Peaceful (The Opening Chapter)",
+                theme: "Time & Preserving Memory",
+                analysis: "Morpurgo uses a structured time countdown tool. Trapped in a bleak military cell, Tommo re-lives his childhood memories to protect his sense of self on the eve of his execution."
+            },
+            {
+                text: "Private Peaceful",
+                tag: "peaceful",
+                quote: "Tonight, more than any other night of my life, I want to feel that I’m not alone.",
+                speaker: "Tommo Peaceful",
+                theme: "Family & Support Systems",
+                analysis: "This poignant line highlights the emotional backbone of the novel. It underscores how the strong bond of brotherhood helps Tommo cope with the lonely, terrifying environment of the battlefield."
+            }
+        ];
+
+        const quizPool = [
+            { q: "Who famously declares that 'Love looks not with the eyes, but with the mind'?", o: ["Hermia", "Titania", "Helena", "Puck"], a: 2, e: "Helena uses this logic in Act 1 to explain why Demetrius is blind to her own good qualities." },
+            { q: "Which character in A Midsummer Night's Dream exclaims that 'true love never did run smooth'?", o: ["Puck", "Lysander", "Demetrius", "Oberon"], a: 1, e: "Lysander speaks this line to Hermia in Act 1, Scene 1 to comfort her after her father forbids their marriage." },
+            { q: "Which character wakes up and says: 'Methought I was enamoured of an ass'?", o: ["Hermia", "Titania", "Lysander", "Demetrius"], a: 0, e: "Hermia says this when she wakes up from her magically induced dream-like state." },
+            { q: "Who states 'The object and the pleasure of mine eye, Is only Helena.' after being influenced by magic?", o: ["Lysander", "Puck", "Demetrius", "Theseus"], a: 2, e: "Demetrius says this, revealing how the magic juice has altered his perception of Helena." }
+        ];
+
+        const quizState = { idx: 0, score: 0, checked: false };
+
+        function initApp() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    state.activeView = btn.getAttribute('data-target');
+                    updateViewToggles();
+                });
+            });
+
+            document.getElementById('lit-btn-all').addEventListener('click', () => filterText('all'));
+            document.getElementById('lit-btn-msnd').addEventListener('click', () => filterText('msnd'));
+            document.getElementById('lit-btn-peaceful').addEventListener('click', () => filterText('peaceful'));
+
+            initQuizEngine();
+            renderQuotes();
+        }
+
+        function filterText(tag) {
+            state.litFilter = tag;
+            const buttons = {
+                all: document.getElementById('lit-btn-all'),
+                msnd: document.getElementById('lit-btn-msnd'),
+                peaceful: document.getElementById('lit-btn-peaceful')
+            };
+
+            Object.keys(buttons).forEach(key => {
+                if(key === tag) {
+                    buttons[key].className = "px-4 py-2 bg-white text-blue-900 rounded-lg text-xs font-bold shadow-sm";
+                } else {
+                    buttons[key].className = "px-4 py-2 bg-blue-800 text-blue-100 hover:bg-blue-700 rounded-lg text-xs font-bold";
+                }
+            });
+            renderQuotes();
+        }
+
+        function updateViewToggles() {
+            document.querySelectorAll('.view-section').forEach(sec => {
+                if (sec.id === state.activeView) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-target') === state.activeView) {
+                    btn.className = "nav-btn bg-blue-800 text-white px-3 py-2 rounded-md text-xs font-bold transition-colors";
+                } else {
+                    btn.className = "nav-btn text-blue-200 hover:bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors";
+                }
+            });
+        }
+
+        function renderQuotes() {
+            const container = document.getElementById('quotes-render-engine');
+            if(!container) return;
+            container.innerHTML = '';
+
+            const items = literatureQuotes.filter(q => state.litFilter === 'all' || q.tag === state.litFilter);
+
+            items.forEach(q => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border-t-4 border-blue-800 border-x border-b border-slate-200 shadow-sm flex flex-col justify-between space-y-4";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] font-mono uppercase font-bold text-slate-400">${q.text}</span>
+                            <span class="text-[10px] bg-blue-50 text-blue-900 font-bold px-2 py-0.5 rounded">${q.theme}</span>
+                        </div>
+                        <p class="text-slate-900 font-serif italic font-bold text-base">"${q.quote}"</p>
+                        <span class="text-xs text-slate-500 block text-right font-medium mt-1">— ${q.speaker}</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded border border-slate-100 text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-blue-950 block text-[10px] font-mono uppercase tracking-wider mb-1">Analytical Insight:</strong>
+                        ${q.analysis}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function initQuizEngine() {
+            const setup = document.getElementById('quiz-setup-panel');
+            const active = document.getElementById('quiz-active-panel');
+            const results = document.getElementById('quiz-results-panel');
+            const btnStart = document.getElementById('btn-start-quiz');
+            const btnNext = document.getElementById('btn-next-question');
+            const btnReset = document.getElementById('btn-reset-quiz');
+
+            btnStart.addEventListener('click', () => {
+                quizState.idx = 0;
+                quizState.score = 0;
+                setup.classList.add('hidden');
+                active.classList.remove('hidden');
+                loadQuizQuestion();
+            });
+
+            function loadQuizQuestion() {
+                quizState.checked = false;
+                document.getElementById('quiz-feedback-box').classList.add('hidden');
+                btnNext.classList.add('hidden');
+
+                const currentQ = quizPool[quizState.idx];
+                document.getElementById('quiz-question-text').innerText = currentQ.q;
+
+                const box = document.getElementById('quiz-options-box');
+                box.innerHTML = '';
+
+                currentQ.o.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-3 border border-slate-200 rounded-xl bg-slate-50 text-xs text-slate-800 hover:bg-slate-100 focus:outline-none";
+                    btn.innerText = opt;
+                    btn.addEventListener('click', () => verifySelection(index, btn));
+                    box.appendChild(btn);
+                });
+            }
+
+            function verifySelection(chosen, buttonElement) {
+                if(quizState.checked) return;
+                quizState.checked = true;
+
+                const q = quizPool[quizState.idx];
+                const fb = document.getElementById('quiz-feedback-box');
+                const choices = document.getElementById('quiz-options-box').querySelectorAll('button');
+
+                if (chosen === q.a) {
+                    quizState.score++;
+                    buttonElement.className = "w-full text-left p-3 border border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-bold focus:outline-none";
+                    fb.innerHTML = `<strong>Correct!</strong> ${q.e}`;
+                    fb.className = "p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-xs text-emerald-950";
+                } else {
+                    buttonElement.className = "w-full text-left p-3 border border-rose-500 bg-rose-50 text-rose-900 rounded-xl text-xs font-bold focus:outline-none";
+                    choices[q.a].className = "w-full text-left p-3 border border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-bold focus:outline-none";
+                    fb.innerHTML = `<strong>Incorrect.</strong> ${q.e}`;
+                    fb.className = "p-4 rounded-xl border bg-rose-50 border-rose-200 text-xs text-rose-950";
+                }
+
+                fb.classList.remove('hidden');
+                btnNext.classList.remove('hidden');
+                btnNext.innerText = quizState.idx === quizPool.length - 1 ? "End Quiz" : "Next Q →";
+            }
+
+            btnNext.addEventListener('click', () => {
+                if (quizState.idx < quizPool.length - 1) {
+                    quizState.idx++;
+                    loadQuizQuestion();
+                } else {
+                    active.classList.add('hidden');
+                    results.classList.remove('hidden');
+                    document.getElementById('final-score-frame').innerText = `${quizState.score} / ${quizPool.length}`;
+                }
+            });
+
+            btnReset.addEventListener('click', () => {
+                results.classList.add('hidden');
+                setup.classList.remove('hidden');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
